@@ -120,7 +120,8 @@ condatis_from_points <- function(habpt, sourcept, targetpt, R,
     sum(abs(x))
   })
   
-  flo <- ((flo)/2 + I0 + I1)/2
+ flo <- (flo + I0 + I1)/4 #2026 correction, divide by 2 once for in-out flow double counting, and again for difference in voltage  
+
   progress<- (v0 + 1)/2
   
   overall$minflo<-min(flo)
